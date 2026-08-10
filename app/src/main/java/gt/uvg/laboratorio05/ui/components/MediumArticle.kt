@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -25,10 +26,17 @@ import gt.uvg.laboratorio05.ui.theme.Gray
 
 @Composable
 fun MediumArticle(
-    article: Article
+    article: Article,
+    modifier: Modifier = Modifier
 ) {
-    Row() {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // IA utilizada para arreglar el orden de los elementos
         Column(
+            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
@@ -42,148 +50,97 @@ fun MediumArticle(
                         .clip(CircleShape)
                         .background(Color.Red),
                     contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = article.name.firstOrNull()?.toString() ?: "",
-                        color = Color.White,
-                        fontSize = 12.sp
-                    )
-                }
+                ) { }
                 Text(
                     text = article.name,
-                    color = Gray
+                    color = Gray,
+                    fontSize = 12.sp
                 )
             }
             Text(
                 text = article.title,
-                fontSize = 24.sp
+                fontSize = 18.sp,
             )
             Text(
                 text = article.resume,
-                textAlign = TextAlign.Justify
+                textAlign = TextAlign.Justify,
+                fontSize = 14.sp
             )
-            Text(
-                text = "${article.readTime} min de lectura · ${article.date}"
-            )
+            Row() {
+                Text(
+                    text = "${article.readTime} min de lectura · ${article.date}",
+                    fontSize = 12.sp
+                )
+            }
         }
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .background(Color.Red)
+        ) { }
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true)
+
+
+@Preview(showBackground = true)
 @Composable
-fun MediumArticlePreview() {
+fun MediumArticlePreview(
+    modifier: Modifier = Modifier
+) {
     val name = "Ana Robles"
     val title = "Por qué su primera app se siente lenta"
     val resume = "Tres desiciones de arranque que nadie revisa hasta que ya es tarde"
     val readTime = 5
     val date = "12 dic"
     Row(
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .padding(horizontal = 16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // IA utilizada para arreglar el orden de los elementos
         Column(
+            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
-                modifier = Modifier
-                    .height(56.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                //Article name
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black),
-                    contentAlignment = Alignment.Center // IA utilizada para centrar el contenido
-                ) {
-                    Text(
-                        text = "M",
-                        fontSize = 16.sp,
-                        color = Color.White
-                    )
-                }
-                Text(
-                    text = "Lecturas"
-                )
-                Row(
-                    modifier = Modifier.width(170.dp)
-                ) { }
-                Text(
-                    text = "Escribir"
-                )
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
+                        .size(20.dp)
                         .clip(CircleShape)
                         .background(Color.Red)
                 ) { }
-            }
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
                 Text(
-                    text = "Para ti"
-                )
-                Text(
-                    text = "Siguiendo"
-                )
-                Text(
-                    text = "Destacados"
+                    text = name,
+                    color = Gray,
+                    fontSize = 12.sp
                 )
             }
-            Box(
-                modifier = Modifier.size(1.dp)
-            ) { }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // IA utilizada para arreglar el orden de los elementos
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        //Article name
-                        Box(
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clip(CircleShape)
-                                .background(Color.Red)
-                        ) { }
-                        Text(
-                            text = name,
-                            color = Gray
-                        )
-                    }
-                    Text(
-                        text = title,
-                        fontSize = 24.sp
-                    )
-                    Text(
-                        text = resume,
-                        textAlign = TextAlign.Justify
-                    )
-                    Row() {
-                        Text(
-                            text = "$readTime min de lectura · $date"
-                        )
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .background(Color.Red)
-                ) { }
+            Text(
+                text = title,
+                fontSize = 18.sp
+            )
+            Text(
+                text = resume,
+                textAlign = TextAlign.Justify,
+                fontSize = 14.sp
+            )
+            Row() {
+                Text(
+                    text = "$readTime min de lectura · $date",
+                    fontSize = 12.sp
+                )
             }
-            Box(
-                modifier = Modifier.size(1.dp)
-            ) { }
         }
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .background(Color.Red)
+        ) { }
     }
 }
+
