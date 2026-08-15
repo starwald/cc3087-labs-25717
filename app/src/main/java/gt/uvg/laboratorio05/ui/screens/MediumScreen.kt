@@ -9,6 +9,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +43,7 @@ fun MediumScreen(
         mutableStateOf("Para ti")
     }
 
-    var applauseCounter = 0
+    var applauseCount = 0
 
     val visibleArticles = articles.filter { article ->
         val matchesSearch =
@@ -106,6 +107,16 @@ fun MediumScreen(
             text = "${visibleArticles.size} resultados",
             modifier = Modifier.padding(horizontal = 16.dp)
         )
+
+        TextButton(
+            onClick = {
+                applauseCount++
+            }
+        ) {
+            Text(
+                text = "Aplaudir · $applauseCount"
+            )
+        }
         Separator()
 
         if (visibleArticles.isEmpty()) {
