@@ -5,24 +5,30 @@ import gt.uvg.laboratorio05.model.Article
 
 val articles = listOf(
     Article(
-        name = "Ana Robles",
+        author = "Ana Robles",
         title = "Entrenar más no siempre significa mejorar",
-        resume = "El descanso y la recuperación tambíen forman parte de una buena rutina de entrenamiento",
-        readTime = 5,
-        date = "12 dic"
+        excerpt = "El descanso y la recuperación tambíen forman parte de una buena rutina de entrenamiento",
+        readingMinutes = 5,
+        date = "12 dic",
+        isAuthorFollowed = true,
+        isFeatured = false
     ),
     Article(
-        name = "Diego Marroquín",
+        author = "Diego Marroquín",
         title = "La importancia de mantenerse hidratado",
-        resume = "Una hidratación adecuada puede influir en el rendimiento y la recuperación durante la actividad física",
-        readTime = 4,
-        date = "10 dic"
+        excerpt = "Una hidratación adecuada puede influir en el rendimiento y la recuperación durante la actividad física",
+        readingMinutes = 4,
+        date = "10 dic",
+        isAuthorFollowed = false,
+        isFeatured = true
     ),
     Article(
-        name = "Sofía René",
+        author = "Sofía René",
         title = "Pequeños hábitos para una vida más activa",
-        resume = "Caminar, dormir bien y mantener una rutina constante puede ser más importante que hacer cambios extremos",
-        readTime = 6,
-        date = "8 dic"
+        excerpt = "Caminar, dormir bien y mantener una rutina constante puede ser más importante que hacer cambios extremos",
+        readingMinutes = 6,
+        date = "8 dic",
+        isAuthorFollowed = true,
+        isFeatured = true
     )
 )
