@@ -13,10 +13,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import gt.uvg.laboratorio05.data.articles
 import gt.uvg.laboratorio05.ui.screens.MediumScreen
 import gt.uvg.laboratorio05.ui.theme.Laboratorio05Theme
+import android.util.Log
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        private const val TAG = "Lab06-25717"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d(TAG, "onCreate")
         enableEdgeToEdge()
         setContent {
             Laboratorio05Theme {
@@ -29,5 +35,27 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "onResume")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "onPause")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "onStop")
+    }
+
+
 }
 

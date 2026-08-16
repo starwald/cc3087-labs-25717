@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import gt.uvg.laboratorio05.data.articles
 import gt.uvg.laboratorio05.model.Article
 import gt.uvg.laboratorio05.ui.theme.Gray
 
@@ -52,7 +53,7 @@ fun MediumArticle(
                     contentAlignment = Alignment.Center
                 ) { }
                 Text(
-                    text = article.name,
+                    text = article.author,
                     color = Gray,
                     fontSize = 12.sp
                 )
@@ -62,13 +63,13 @@ fun MediumArticle(
                 fontSize = 18.sp,
             )
             Text(
-                text = article.resume,
+                text = article.excerpt,
                 textAlign = TextAlign.Justify,
                 fontSize = 14.sp
             )
             Row() {
                 Text(
-                    text = "${article.readTime} min de lectura · ${article.date}",
+                    text = "${article.readingMinutes} min de lectura · ${article.date}",
                     fontSize = 12.sp
                 )
             }
@@ -85,62 +86,10 @@ fun MediumArticle(
 
 @Preview(showBackground = true)
 @Composable
-fun MediumArticlePreview(
-    modifier: Modifier = Modifier
-) {
-    val name = "Ana Robles"
-    val title = "Por qué su primera app se siente lenta"
-    val resume = "Tres desiciones de arranque que nadie revisa hasta que ya es tarde"
-    val readTime = 5
-    val date = "12 dic"
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // IA utilizada para arreglar el orden de los elementos
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                //Article name
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .background(Color.Red)
-                ) { }
-                Text(
-                    text = name,
-                    color = Gray,
-                    fontSize = 12.sp
-                )
-            }
-            Text(
-                text = title,
-                fontSize = 18.sp
-            )
-            Text(
-                text = resume,
-                textAlign = TextAlign.Justify,
-                fontSize = 14.sp
-            )
-            Row() {
-                Text(
-                    text = "$readTime min de lectura · $date",
-                    fontSize = 12.sp
-                )
-            }
-        }
-        Box(
-            modifier = Modifier
-                .size(80.dp)
-                .background(Color.Red)
-        ) { }
-    }
+fun MediumArticlePreview() {
+    MediumArticle(
+        article = articles[0],
+        modifier = Modifier.padding(horizontal = 16.dp)
+    )
 }
 
